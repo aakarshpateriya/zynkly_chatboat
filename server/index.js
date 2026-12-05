@@ -8,7 +8,10 @@ dotenv.config();
 const app = express();
 
 app.use(cors({
-  origin: "http://localhost:5173"
+  origin: [
+    "http://localhost:5173",
+    process.env.CLIENT_URL
+  ].filter(Boolean)
 }));
 
 app.use(express.json());
@@ -122,6 +125,13 @@ app.get("/", (req, res) => {
   res.send("Zynkly AI Backend is running!");
 });
 
+app.get("/health", (req, res) => {
+  res.json({
+    status: "healthy",
+    service: "Zynkly AI Backend"
+  });
+});
+
 // Chat API
 app.post("/api/chat", async (req, res) => {
   try {
@@ -207,6 +217,8 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Zynkly AI server running on http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Zynkly AI server running on port ${PORT}`);
 });
+
+
