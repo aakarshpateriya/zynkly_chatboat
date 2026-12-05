@@ -112,6 +112,7 @@ Washroom Cleaning
 Includes: Floor cleaning Toilet seat cleaning Cleaning of 1 wall mirror Washbasin cleaning Fresh fragrance spray
 ₹119 · about 30 min
 
+9. This is the URL give the clickable url for the website: https://zynkly-crm.vercel.app/book
 
 Important rules:
 - Never claim a booking is confirmed.
