@@ -268,3 +268,14 @@
     max-width: 95%;
   }
 }
+
+.message-bubble a {
+  color: #16834a;
+  font-weight: 600;
+  text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+
+.message-bubble a:hover {
+  color: #0b6032;
+}

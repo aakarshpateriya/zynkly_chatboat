@@ -1,6 +1,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import "./App.css";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 
 const API_URL =
@@ -144,8 +146,27 @@ function App() {
                 </div>
 
                 <div className="message-bubble">
-                  {message.content}
-                </div>
+  {message.role === "assistant" ? (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      components={{
+        a: ({ children, href }) => (
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {children}
+          </a>
+        )
+      }}
+    >
+      {message.content}
+    </ReactMarkdown>
+  ) : (
+    message.content
+  )}
+</div>
               </div>
             </div>
           ))}
